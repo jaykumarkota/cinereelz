@@ -1,0 +1,42 @@
+.floating-contact {
+    position: fixed;
+    z-index: 990;
+    right: max(22px, env(safe-area-inset-right));
+    bottom: max(22px, env(safe-area-inset-bottom));
+    display: grid;
+    gap: 8px;
+}
+.floating-contact-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 54px;
+    min-width: 198px;
+    padding: 6px 18px 6px 6px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 999px;
+    background: rgba(16,14,19,.93);
+    box-shadow: 0 12px 35px #0007;
+    color: #fff;
+    font: 600 13px 'General Sans', sans-serif;
+    text-align: left;
+    cursor: pointer;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: border-color .2s, transform .2s;
+}
+.floating-contact-action:hover { border-color: #d9a7f6; transform: translateY(-2px); }
+.floating-contact-action:focus-visible { outline: 2px solid #d9a7f6; outline-offset: 3px; }
+.floating-contact-icon { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; font-size: 16px; }
+.booking-icon { color: #211329; background: #d9a7f6; }
+.whatsapp-icon { color: #fff; background: #148b49; font-size: 22px; }
+@media (max-width: 600px) {
+    .floating-contact { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); gap: 6px; }
+    .floating-contact-action { min-width: 44px; width: 44px; min-height: 44px; padding: 4px; gap: 0; justify-content: center; }
+    .floating-contact-action > span:last-child { display: none; }
+    .floating-contact-icon { width: 34px; height: 34px; flex-basis: 34px; font-size: 13px; }
+    .whatsapp-icon { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .floating-contact-action { transition: none; }
+}

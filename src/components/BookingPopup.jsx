@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import '../styles/BookingPopup.css';
 import config from '../config/siteConfig';
 
@@ -6,34 +6,71 @@ const BOOKING_POPUP_STORAGE_KEY = 'cinereelz-booking-popup-seen';
 
 const BookingPopup = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const dialogRef = useRef(null);
 
     const dismissPopup = () => {
         setIsOpen(false);
     };
 
     useEffect(() => {
-        if (window.localStorage.getItem(BOOKING_POPUP_STORAGE_KEY)) {
-            return undefined;
+        let showTimer;
+        try {
+            if (!window.localStorage.getItem(BOOKING_POPUP_STORAGE_KEY)) {
+                showTimer = window.setTimeout(() => {
+                    try { window.localStorage.setItem(BOOKING_POPUP_STORAGE_KEY, 'true'); } catch { /* Storage is optional. */ }
+                    setIsOpen(true);
+                }, 20000);
+            }
+        } catch {
+            // The booking button still works when browser storage is unavailable.
         }
-
-        const showTimer = window.setTimeout(() => {
-            window.localStorage.setItem(BOOKING_POPUP_STORAGE_KEY, 'true');
+        const openPopup = () => {
+            window.clearTimeout(showTimer);
+            try { window.localStorage.setItem(BOOKING_POPUP_STORAGE_KEY, 'true'); } catch { /* Storage is optional. */ }
             setIsOpen(true);
-        }, 900);
-
+        };
         const handleKeyDown = (event) => {
             if (event.key === 'Escape') {
                 dismissPopup();
             }
         };
 
+        window.addEventListener('cinereelz:open-booking', openPopup);
         window.addEventListener('keydown', handleKeyDown);
 
         return () => {
             window.clearTimeout(showTimer);
+            window.removeEventListener('cinereelz:open-booking', openPopup);
             window.removeEventListener('keydown', handleKeyDown);
         };
     }, []);
+
+    useEffect(() => {
+        if (!isOpen) return undefined;
+        const previousFocus = document.activeElement;
+        const dialog = dialogRef.current;
+        const closeButton = dialog?.querySelector('.booking-popup-close');
+        closeButton?.focus();
+        const keepFocusInDialog = (event) => {
+            if (event.key !== 'Tab' || !dialog) return;
+            const focusable = [...dialog.querySelectorAll('a[href], button:not([disabled])')];
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        };
+        document.addEventListener('keydown', keepFocusInDialog);
+        return () => {
+            document.removeEventListener('keydown', keepFocusInDialog);
+            if (previousFocus instanceof HTMLElement) previousFocus.focus();
+        };
+    }, [isOpen]);
 
     if (!isOpen) {
         return null;
@@ -42,6 +79,7 @@ const BookingPopup = () => {
     return (
         <div className="booking-popup-backdrop" role="presentation" data-lenis-prevent onClick={dismissPopup}>
             <section
+                ref={dialogRef}
                 className="booking-popup"
                 role="dialog"
                 aria-modal="true"

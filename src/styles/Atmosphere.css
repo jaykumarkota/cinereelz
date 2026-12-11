@@ -1,0 +1,26 @@
+/* One continuous backdrop lets the violet light flow between sections. */
+.App {
+    background-color: #09080b;
+    background-image:
+        radial-gradient(ellipse 65% 28% at 4% 26%, rgba(121, 37, 152, .34), transparent 72%),
+        radial-gradient(ellipse 62% 30% at 96% 68%, rgba(101, 28, 135, .30), transparent 72%);
+    background-size: 100% 1900px, 100% 2200px;
+    background-repeat: repeat-y;
+}
+.App .hero,
+.App .impact-stats,
+.App .samples,
+.App .pricing-section,
+.App .why-choose-us,
+.App .testimonials,
+.App .how-it-works,
+.App .what-we-cover,
+.App .service-areas,
+.App .about,
+.App .faq,
+.App .terms,
+.App .thank-you,
+.App .footer,
+.App .hyderabad-page {
+    background: transparent;
+}

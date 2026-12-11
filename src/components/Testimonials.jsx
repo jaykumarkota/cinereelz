@@ -76,10 +76,10 @@ const Testimonials = () => {
     return (
         <section className="testimonials section" id="testimonials">
             <div className="section-heading">
-                <span className="section-eyebrow">Client Notes</span>
-                <h2 className="section-title">What Our <span>Clients Say</span></h2>
+                <span className="section-eyebrow">CLIENT STORIES</span>
+                <h2 className="section-title">Moments they <span>remember.</span></h2>
                 <p className="section-subtitle">
-                    Real reactions from people who wanted fast delivery, cleaner edits, and a team that could keep up with the energy of the event.
+                    From celebrations to company events, here is what clients have shared about their experience.
                 </p>
             </div>
 
@@ -90,7 +90,7 @@ const Testimonials = () => {
                         className="testimonial-card"
                         style={{ animationDelay: `${index * 0.12}s` }}
                     >
-                        <div className="testimonial-rating">
+                        <div className="testimonial-rating" aria-label={`${testimonial.rating} out of 5 stars`}>
                             {[...Array(testimonial.rating)].map((_, i) => (
                                 <i key={i} className="fa-solid fa-star" aria-hidden="true"></i>
                             ))}

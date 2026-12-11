@@ -51,6 +51,10 @@ body {
   position: relative;
 }
 
+.App > div[id], .App > section[id] {
+  scroll-margin-top: 110px;
+}
+
 /* Custom Scrollbar */
 body::-webkit-scrollbar {
   width: 8px;
@@ -119,7 +123,7 @@ a {
 
 /* Section Containers */
 .section {
-  padding: 90px 5%;
+  padding: 78px 5%;
   max-width: 1400px;
   margin: 0 auto;
 }
@@ -251,7 +255,7 @@ a {
   }
 
   .section {
-    padding: 60px 5%;
+    padding: 58px 5%;
   }
 
   .section-title {

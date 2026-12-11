@@ -14,8 +14,10 @@
 .booking-popup {
     position: relative;
     width: min(100%, 460px);
+    max-height: calc(100dvh - 40px);
     padding: 38px 34px 30px;
-    overflow: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border: 1px solid rgba(232, 154, 255, 0.24);
     border-radius: 30px;
     background:
