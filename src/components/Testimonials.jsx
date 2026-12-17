@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
+import config from '../config/siteConfig';
 import '../styles/Testimonials.css';
 
 const testimonials = [
@@ -70,17 +71,25 @@ const Testimonials = () => {
         const cardWidth = container.firstElementChild?.offsetWidth || 1;
         const gap = 18;
         const targetScroll = index * (cardWidth + gap);
-        container.scrollTo({ left: targetScroll, behavior: 'smooth' });
+        container.scrollTo({
+            left: targetScroll,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        });
     };
 
     return (
         <section className="testimonials section" id="testimonials">
             <div className="section-heading">
-                <span className="section-eyebrow">Client Notes</span>
-                <h2 className="section-title">What Our <span>Clients Say</span></h2>
+                <span className="section-eyebrow">CLIENT STORIES</span>
+                <h2 className="section-title">Moments they <span>remember.</span></h2>
                 <p className="section-subtitle">
-                    Real reactions from people who wanted fast delivery, cleaner edits, and a team that could keep up with the energy of the event.
+                    From celebrations to company events, here is what clients have shared about their experience.
                 </p>
+                {config.reviews.googleUrl && (
+                    <a className="testimonials-source" href={config.reviews.googleUrl} target="_blank" rel="noopener noreferrer">
+                        Read reviews on Google <span aria-hidden="true">&#8599;</span>
+                    </a>
+                )}
             </div>
 
             <div className="testimonials-grid" ref={scrollRef}>
@@ -90,7 +99,7 @@ const Testimonials = () => {
                         className="testimonial-card"
                         style={{ animationDelay: `${index * 0.12}s` }}
                     >
-                        <div className="testimonial-rating">
+                        <div className="testimonial-rating" aria-label={`${testimonial.rating} out of 5 stars`}>
                             {[...Array(testimonial.rating)].map((_, i) => (
                                 <i key={i} className="fa-solid fa-star" aria-hidden="true"></i>
                             ))}
@@ -114,6 +123,7 @@ const Testimonials = () => {
                         className={`testimonial-dot ${index === activeIndex ? 'active' : ''}`}
                         onClick={() => scrollToIndex(index)}
                         aria-label={`Go to review ${index + 1}`}
+                        aria-current={index === activeIndex ? 'true' : undefined}
                     />
                 ))}
             </div>

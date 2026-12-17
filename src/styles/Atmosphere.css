@@ -1,0 +1,42 @@
+/* One light moves behind the whole page as the content changes. */
+.App {
+    isolation: isolate;
+    background-color: #09080b;
+}
+.page-glow {
+    position: fixed;
+    z-index: -1;
+    /* Extra room prevents the moving gradient's rectangular edges from appearing. */
+    inset: -35vh -50vw;
+    pointer-events: none;
+    background: radial-gradient(ellipse 42% 48% at 50% 50%, rgba(137, 48, 177, .38), rgba(105, 34, 148, .16) 45%, transparent 75%);
+    transform: translate(var(--glow-x, 38vw), var(--glow-y, -12vh));
+    transition: transform 1.4s cubic-bezier(.22, 1, .36, 1);
+    will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+    .page-glow { transition: none; }
+}
+.App .hero,
+.App .impact-stats,
+.App .samples,
+.App .pricing-section,
+.App .why-choose-us,
+.App .testimonials,
+.App .how-it-works,
+.App .what-we-cover,
+.App .service-areas,
+.App .about,
+.App .faq,
+.App .terms,
+.App .thank-you,
+.App .footer,
+.App .hyderabad-page {
+    background: transparent;
+}
+
+/* Remove the old section-bound light sources so only the page backdrop glows. */
+.App .why-choose-us::before,
+.App .what-we-cover::before {
+    content: none;
+}

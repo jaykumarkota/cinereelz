@@ -5,6 +5,54 @@
         var(--bg-dark);
 }
 
+.work-heading {
+    max-width: 1240px;
+    margin: 0 auto 36px;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+}
+.work-eyebrow { color: #d9a7f6; font-size: 10px; font-weight: 700; letter-spacing: .18em; margin-bottom: 16px; }
+.work-heading h2 { font-family: 'Barlow Condensed', 'General Sans', sans-serif; font-size: clamp(3rem, 6vw, 5.5rem); text-transform: uppercase; line-height: .95; letter-spacing: -.025em; }
+.work-heading h2 span { color: #d9a7f6; }
+.work-heading div > p:last-child { color: #aaa3ae; margin-top: 18px; font-size: 15px; }
+.work-controls { display: flex; gap: 10px; }
+.work-controls button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #ffffff30; background: #ffffff08; color: white; font-size: 21px; cursor: pointer; transition: background .2s; }
+.work-controls button:hover { background: #ffffff1c; }
+.work-track { max-width: 1240px; margin: auto; display: flex; gap: 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #80688c transparent; padding: 4px 0 18px; }
+.work-card { position: relative; display: block; flex: 0 0 calc((100% - 54px) / 4); aspect-ratio: 9 / 16; overflow: hidden; border: 1px solid #ffffff20; border-radius: 20px; background: #18151b; scroll-snap-align: start; }
+.work-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #0006, transparent 35%, #0009); transition: opacity .25s; pointer-events: none; }
+.work-card:hover::after, .work-card:focus-visible::after { opacity: .55; }
+.work-card img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .4s ease; }
+.work-card:hover img { transform: scale(1.04); }
+.work-card-number, .work-card-handle { position: absolute; z-index: 1; color: #fff; font-size: 10px; letter-spacing: .12em; }
+.work-card-number { top: 18px; left: 18px; }
+.work-card-handle { bottom: 18px; right: 18px; color: #ffffffb8; letter-spacing: 0; }
+.work-card-play { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 52px; height: 52px; padding-left: 3px; border: 1px solid #ffffff80; border-radius: 50%; background: #0006; backdrop-filter: blur(8px); color: white; font-size: 13px; opacity: 0; transition: opacity .2s; }
+.work-card:hover .work-card-play, .work-card:focus-visible .work-card-play { opacity: 1; }
+@media (hover: none) { .work-card-play { opacity: .9; } }
+.work-card:focus-visible, .work-controls button:focus-visible, .work-track:focus-visible { outline: 2px solid #d9a7f6; outline-offset: 3px; }
+.work-footer { max-width: 1240px; margin: 12px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.work-footer p, .work-footer a { font-size: 10px; font-weight: 700; letter-spacing: .13em; color: #a99ead; }
+.work-footer p { display: flex; align-items: center; gap: 9px; }
+.work-footer p span { width: 6px; height: 6px; border-radius: 50%; background: #d9a7f6; }
+.work-footer a { color: #e5c4f5; padding: 12px 0; }
+.work-footer a span { margin-left: 8px; font-size: 16px; }
+@media (max-width: 900px) { .work-card { flex-basis: calc((100% - 36px) / 2.6); } }
+@media (max-width: 600px) {
+    .work-heading { align-items: end; margin-bottom: 26px; gap: 12px; }
+    .work-heading h2 { font-size: clamp(2.7rem, 11vw, 4rem); }
+    .work-heading div > p:last-child { font-size: 13px; margin-top: 12px; }
+    .work-controls { gap: 6px; }
+    .work-controls button { width: 42px; height: 42px; }
+    .work-track { gap: 12px; }
+    .work-card { flex-basis: 68%; border-radius: 16px; }
+    .work-card-handle { right: 12px; bottom: 12px; }
+    .work-footer p, .work-footer a { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .work-card img, .work-card::after, .work-card-play, .work-controls button { transition: none; } }
+
 .samples-subtitle {
     margin: -14px auto 40px;
     display: flex;

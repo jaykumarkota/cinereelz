@@ -1,68 +1,71 @@
-import React from 'react';
+import { useState } from 'react';
 import '../styles/Hero.css';
 import config from '../config/siteConfig';
-import weddingSample from '../assets/wedding-sample.jpeg';
-import corporateSample from '../assets/corporate-sample.png';
-import politicalSample from '../assets/political-sample.png';
-import birthdaySample from '../assets/birthday-sample.png';
-import ashokImg from '../assets/ashok-img.jpeg';
+import corporateImage from '../assets/corporate-hero.jpg';
+import weddingImage from '../assets/wedding-sample.jpeg';
+import politicalImage from '../assets/political-hero.jpg';
+import birthdayImage from '../assets/birthday-hero.jpg';
 
-const sliderImages = [
-    { image: weddingSample, alt: 'Wedding cinematic reel sample' },
-    { image: corporateSample, alt: 'Corporate cinematic reel sample' },
-    { image: politicalSample, alt: 'Political cinematic reel sample' },
-    { image: birthdaySample, alt: 'Birthday cinematic reel sample' },
+const slides = [
+    { title: 'Corporate Events', image: corporateImage },
+    { title: 'Weddings', image: weddingImage },
+    { title: 'Political Campaigns', image: politicalImage },
+    { title: 'Birthdays', image: birthdayImage },
 ];
 
 const Hero = () => {
-    const whatsappLink = config.whatsapp.link;
-    const sliderTrack = [...sliderImages, ...sliderImages];
+    const [paused, setPaused] = useState(false);
 
     return (
-        <section className="hero" aria-label="Hero section">
-            <div className="hero-slider" aria-hidden="true">
-                <div className="hero-slider-track">
-                    {sliderTrack.map((slide, index) => (
-                        <div className="hero-slide" key={`${slide.alt}-${index}`}>
-                            <img src={slide.image} alt="" className="hero-slide-image" />
+        <section className="hero" aria-labelledby="hero-title">
+            <div className="hero-layout">
+                <div className="hero-copy">
+                    <p className="hero-eyebrow"><span /> REAL MOMENTS. REEL STORIES.</p>
+                    <h1 id="hero-title" className="hero-title">
+                        <span>Your vision.</span>
+                        <span>Our lens.</span>
+                        <span className="hero-title-accent">Stories unfold.</span>
+                    </h1>
+                    <p className="hero-description">
+                        Cinematic event reels for weddings, celebrations, and brands.
+                        Shot at your event and edited for sharing.
+                    </p>
+                    <div className="hero-actions">
+                        <a className="hero-book" href={config.whatsapp.link} target="_blank" rel="noopener noreferrer">
+                            Book your shoot <span aria-hidden="true">&#8599;</span>
+                        </a>
+                        <a href="#samples" className="hero-work"><span className="hero-play" aria-hidden="true">&#9654;</span> Explore our work</a>
+                    </div>
+                    <p className="hero-availability"><span /> Hyderabad & beyond <span className="hero-availability-divider">/</span> We travel for your story</p>
+                </div>
+                <div className="hero-gallery">
+                    <div className="hero-gallery-heading"><span>THE MOMENTS WE MAKE</span><span aria-hidden="true">01 / 04</span></div>
+                    <div className={`hero-film-window ${paused ? 'is-paused' : ''}`}>
+                        <div className="hero-film-track" aria-hidden="true">
+                            {[0, 1].map((group) => (
+                                <div className="hero-film-group" key={group}>
+                                    {slides.map((slide, index) => (
+                                        <div className="hero-film" key={slide.title}>
+                                            <img src={slide.image} alt="" width="360" height="640" decoding="async" loading={group === 0 && index < 2 ? 'eager' : 'lazy'} />
+                                            <div className="hero-film-caption"><span>CINEREELZ ORIGINALS</span><strong>{slide.title}</strong></div>
+                                        </div>
+                                    ))}
+                                </div>
+                            ))}
                         </div>
-                    ))}
+                    </div>
+                    <div className="hero-gallery-footer">
+                        <p><span className="hero-record-dot" /> Shot in the moment. Made to replay.</p>
+                        <button type="button" onClick={() => setPaused(!paused)} aria-pressed={paused}
+                            aria-label={paused ? 'Resume reel animation' : 'Pause reel animation'}>
+                            <span aria-hidden="true">{paused ? '\u25b6' : '\u2161'}</span>
+                        </button>
+                    </div>
                 </div>
             </div>
-
-            <div className="hero-overlay"></div>
-            <div className="hero-left-mask"></div>
-
-            <div className="hero-content">
-                <div className="hero-panel">
-                    <div className="hero-top-tagline">
-                        <i className="fa-solid fa-bolt" aria-hidden="true"></i>
-                        <span>{config.business.fastestServiceTagline}</span>
-                    </div>
-
-                    <h1 className="hero-tagline">
-                        <span className="hero-line">Your Vision,</span>
-                        <span className="hero-line">our Lens,</span>
-                        <span className="hero-line">Stories Unfold.</span>
-                        <span className="hero-line hero-highlight">IN {config.business.deliveryTime.toUpperCase()}</span>
-                    </h1>
-
-                    <p className="hero-subtitle">
-                        Shot on <span>iPhone</span> and <span>Drone</span> with a premium edit-first workflow for
-                        weddings, events, brands, and celebrations.
-                    </p>
-
-                    <div className="hero-cta">
-                        <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
-                            <button className="cta-button">Book Your Shoot</button>
-                        </a>
-                        <a href="#samples" className="hero-secondary-cta">
-                            View Sample Reels
-                        </a>
-                    </div>
-                </div>
-
-                <h2 className="sr-only">India's #1 Fastest Reels Shooting Service - Best Reels Website in Hyderabad for Weddings, Events and More</h2>
+            <div className="hero-bottom">
+                <p>CINEMATIC EVENT REELS <span>HYDERABAD / TELANGANA / ANDHRA PRADESH</span></p>
+                <a href="#packages">Find your package <span aria-hidden="true">&#8595;</span></a>
             </div>
         </section>
     );

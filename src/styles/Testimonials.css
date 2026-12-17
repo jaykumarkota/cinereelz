@@ -5,6 +5,44 @@
         var(--bg-black);
 }
 
+/* Client stories */
+.testimonials {
+    background: radial-gradient(ellipse at 85% 15%, rgba(149,94,162,.10), transparent 40%), #0a090b;
+}
+.testimonials .section-heading { max-width: 1180px; text-align: left; margin: 0 auto 42px; }
+.testimonials .section-title, .testimonials .section-subtitle { text-align: left; margin-left: 0; }
+.testimonials .section-title {
+    font-family: 'General Sans', sans-serif;
+    text-transform: none;
+    font-size: clamp(2.6rem, 4.6vw, 4.5rem);
+    letter-spacing: -.055em;
+    line-height: 1.05;
+}
+.testimonials .section-title span { color: #d9a7f6; }
+.testimonials .section-subtitle { max-width: 560px; font-size: 15px; }
+.testimonials-source { display: inline-block; margin-top: 18px; color: #e5c4f5; font-size: 13px; font-weight: 600; }
+.testimonials-source:focus-visible, .testimonial-dot:focus-visible { outline: 2px solid #d9a7f6; outline-offset: 4px; }
+.testimonials .testimonial-card, .testimonials .testimonial-card.visible {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    padding: 30px;
+    border-radius: 20px;
+    background: #161418;
+    box-shadow: none;
+}
+.testimonials .testimonial-card:hover { border-color: #d9a7f65c; transform: none; }
+.testimonials .testimonial-card::before { color: #d9a7f627; }
+.testimonials .testimonial-content { color: #e3dde5; font-size: 16px; line-height: 1.8; }
+.testimonials .testimonial-rating { color: #d9a7f6; font-size: 12px; }
+.testimonials .author-avatar { width: 44px; height: 44px; border-radius: 50%; color: #e8d2ee; background: #d9a7f61c; border: 1px solid #d9a7f633; font-size: 16px; }
+@media (max-width: 768px) {
+    .testimonials .section-heading { margin-bottom: 30px; }
+    .testimonials .section-title { font-size: clamp(2.4rem, 10vw, 3.4rem); }
+    .testimonials .testimonial-card, .testimonials .testimonial-card.visible { padding: 24px 20px; }
+    .testimonials .testimonial-content { font-size: 14px; }
+}
+
 .testimonials-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

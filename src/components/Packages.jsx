@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import '../styles/Packages.css';
 import goldLogo from '../assets/cinereelz-logo-gold.png';
 import weddingSample from '../assets/wedding-sample.jpeg';
+import config from '../config/siteConfig';
 
 const packageCatalog = [
     {
@@ -93,178 +94,119 @@ const packageCatalog = [
 
 const tierCollections = [
     {
-        id: 'love-story',
-        label: 'Signature Story',
-        description: 'For intimate celebrations and polished story-led coverage that still feels premium and social-ready.',
-        packageNames: ['Single Reel', 'Standard', 'Spotlight'],
-        featured: 'Spotlight'
-    },
-    {
         id: 'event-day',
-        label: 'Event Day',
-        description: 'For single-day coverage that still feels premium, shareable, and well-paced across social formats.',
-        packageNames: ['Single Reel', 'Standard', 'Spotlight'],
-        featured: 'Spotlight'
+        label: 'Single Event',
+        description: 'For one occasion, from a single reel to a full event story.',
+        packageNames: ['Single Reel', 'Standard']
     },
     {
         id: 'wedding-week',
-        label: 'Wedding Week',
-        description: 'For multi-function weddings and high-energy celebrations that need deeper coverage and a luxury finish.',
-        packageNames: ['Spotlight', 'Premier', 'Grand Finale'],
-        featured: 'Premier'
+        label: 'Wedding & Multi-Event',
+        description: 'For celebrations unfolding across multiple events.',
+        packageNames: ['Spotlight', 'Premier', 'Grand Finale']
     }
 ];
 
 const packageMap = Object.fromEntries(packageCatalog.map((pkg) => [pkg.name, pkg]));
+const getWhatsappLink = (name) =>
+    `https://wa.me/${config.whatsapp.number}?text=${encodeURIComponent(`Hi, I want to book the ${name} package from CineReelz`)}`;
 
 const Packages = () => {
     const [activeTier, setActiveTier] = useState('event-day');
-
-    const selectedTier = tierCollections.find((tier) => tier.id === activeTier) ?? tierCollections[1];
-    const visiblePackages = selectedTier.packageNames.map((name) => packageMap[name]).filter(Boolean);
-
-    const getWhatsappLink = (pkgName) =>
-        `https://wa.me/919493903229?text=${encodeURIComponent(`Hi, I want to book the ${pkgName} package from CineReelz`)}`;
+    const selectedTier = tierCollections.find((tier) => tier.id === activeTier) ?? tierCollections[0];
+    const visiblePackages = selectedTier.packageNames.map((name) => packageMap[name]);
+    const grandFinale = packageMap['Grand Finale'];
 
     return (
-        <section className="packages section" id="packages">
-            <div className="packages-shell">
-                <p className="packages-eyebrow">Cinematic Tiering</p>
-                <h2 className="packages-title">
-                    Choose Your <span>Story</span>
-                </h2>
-                <p className="packages-intro">
-                    From intimate celebrations to multi-day weddings, every package is shaped to feel polished,
-                    premium, and social-first without losing the emotion of the event.
-                </p>
+        <section className="pricing-section section" id="packages">
+            <div className="pricing-shell">
+                <div className="pricing-heading">
+                    <div>
+                        <p className="pricing-eyebrow"><span /> CINEREELZ PACKAGES</p>
+                        <h2>Every story.<br /><span>Its own spotlight.</span></h2>
+                    </div>
+                    <p>From one unforgettable moment to a celebration across days, find the coverage that feels right for you.</p>
+                </div>
 
-                <div className="packages-tier-tabs" aria-label="Package collections">
-                    {tierCollections.map((tier) => (
-                        <button
-                            key={tier.id}
-                            type="button"
-                            className={`packages-tier-pill ${tier.id === activeTier ? 'is-active' : ''}`}
-                            onClick={() => setActiveTier(tier.id)}
-                            aria-pressed={tier.id === activeTier}
-                        >
-                            {tier.label}
-                        </button>
+                <div className="pricing-toolbar">
+                    <div className="pricing-switcher" role="group" aria-label="Choose package collection">
+                        {tierCollections.map((tier) => (
+                            <button
+                                key={tier.id}
+                                type="button"
+                                className={tier.id === activeTier ? 'is-active' : ''}
+                                onClick={() => setActiveTier(tier.id)}
+                                aria-pressed={tier.id === activeTier}
+                            >
+                                {tier.label}
+                            </button>
+                        ))}
+                    </div>
+                    <p aria-live="polite">{selectedTier.description}</p>
+                </div>
+
+                <div className={`pricing-grid ${visiblePackages.length === 2 ? 'pricing-grid-two' : ''}`}>
+                    {visiblePackages.map((pkg, index) => (
+                        <article key={pkg.name} className={`pricing-card ${pkg.name === 'Grand Finale' ? 'pricing-card-grand' : ''}`}>
+                            <div className="pricing-card-heading">
+                                <span className="pricing-index">0{index + 1} / 0{visiblePackages.length}</span>
+                                <span className="pricing-kicker">{pkg.kicker}</span>
+                            </div>
+                            <h3>{pkg.name}</h3>
+                            <p className="pricing-description">{pkg.description}</p>
+                            <div className="pricing-price"><strong>{pkg.price}</strong><span>{pkg.unit}</span></div>
+                            <div className="pricing-divider" />
+                            <p className="pricing-includes">WHAT'S INCLUDED</p>
+                            <ul className="pricing-features">
+                                {pkg.features.map((feature) => (
+                                    <li key={feature} className={feature === 'Free candid clicks included' ? 'pricing-candid' : ''}>
+                                        <span className="pricing-check" aria-hidden="true">&#10003;</span><span>{feature}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <div className="pricing-meta">
+                                <div><span>IDEAL FOR</span><strong>{pkg.idealFor}</strong></div>
+                                <div><span>DELIVERY</span><strong>{pkg.delivery}</strong></div>
+                            </div>
+                            <a className="pricing-book" href={getWhatsappLink(pkg.name)} target="_blank" rel="noopener noreferrer"
+                                aria-label={`Book ${pkg.name} on WhatsApp`}>
+                                Book {pkg.name}<span aria-hidden="true">&#8599;</span>
+                            </a>
+                        </article>
                     ))}
                 </div>
+                <p className="pricing-note">Availability, delivery schedule and any travel charges are confirmed before booking.</p>
 
-                <p className="packages-tier-description">{selectedTier.description}</p>
-
-                <div className="packages-grid">
-                    {visiblePackages.map((pkg, index) => {
-                        const isFeatured = selectedTier.featured === pkg.name;
-
-                        return (
-                            <article
-                                key={`${selectedTier.id}-${pkg.name}`}
-                                className={`package-card ${isFeatured ? 'is-featured' : ''} ${pkg.name === 'Grand Finale' ? 'is-premium-card' : ''}`}
-                                style={{ animationDelay: `${index * 0.12}s` }}
-                            >
-                                {isFeatured && <div className="package-badge">Most Popular</div>}
-
-                                <div className="package-card-top">
-                                    <p className="package-kicker">{pkg.kicker}</p>
-                                    <h3 className="package-name">{pkg.name}</h3>
-                                    <div className="package-price-row">
-                                        <span className="package-price">{pkg.price}</span>
-                                        <span className="package-unit">{pkg.unit}</span>
-                                    </div>
-                                    <p className="package-description">{pkg.description}</p>
-                                </div>
-
-                                <ul className="package-features">
-                                    {pkg.features.map((feature) => (
-                                        <li
-                                            key={feature}
-                                            className={feature === 'Free candid clicks included' ? 'is-candid-bonus' : ''}
-                                        >
-                                            <i className="fa-solid fa-circle-check" aria-hidden="true"></i>
-                                            <span>{feature}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                <div className="package-meta">
-                                    <div className="package-meta-item">
-                                        <span className="meta-label">Ideal for</span>
-                                        <span className="meta-value">{pkg.idealFor}</span>
-                                    </div>
-                                    <div className="package-meta-item">
-                                        <span className="meta-label">Delivery</span>
-                                        <span className="meta-value">{pkg.delivery}</span>
-                                    </div>
-                                </div>
-
-                                <a
-                                    href={getWhatsappLink(pkg.name)}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={`package-button ${isFeatured ? 'is-solid' : ''}`}
-                                >
-                                    Book Now
-                                </a>
-                            </article>
-                        );
-                    })}
-                </div>
-
-                <article className="packages-spotlight">
-                    <div className="spotlight-copy">
-                        <div className="spotlight-chip">
-                            <img src={goldLogo} alt="CineReelz gold logo" className="spotlight-chip-logo" />
-                            <span>The Grand Finale</span>
-                        </div>
-
-                        <h3 className="spotlight-title">Unrivalled cinematic coverage for your biggest celebration.</h3>
-                        <p className="spotlight-description">
-                            Crafted for weddings and milestone events that deserve more than highlight reels, this tier
-                            brings deeper coverage, elevated polish, and a premium delivery experience from start to finish.
-                        </p>
-
-                        <div className="spotlight-metrics">
-                            <div className="spotlight-metric">
-                                <i className="fa-solid fa-film" aria-hidden="true"></i>
-                                <div>
-                                    <strong>24 Reels Included</strong>
-                                    <span>Story-first edits across the full celebration</span>
-                                </div>
-                            </div>
-                            <div className="spotlight-metric">
-                                <i className="fa-solid fa-users-viewfinder" aria-hidden="true"></i>
-                                <div>
-                                    <strong>Six Event Coverage</strong>
-                                    <span>Designed for wedding weeks and large-scale functions</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="spotlight-actions">
-                            <a
-                                href={getWhatsappLink('Grand Finale')}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="package-button spotlight-primary"
-                            >
-                                Book Grand Finale
-                            </a>
-                            <a href="#samples" className="package-button spotlight-secondary">
-                                View Showcase
-                            </a>
-                        </div>
+                <article className="finale" aria-labelledby="finale-title">
+                    <div className="finale-image">
+                        <img src={weddingSample} alt="A wedding celebration captured by CineReelz" loading="lazy" />
+                        <span className="finale-image-label">THE SIGNATURE COLLECTION / 01</span>
                     </div>
-
-                    <div className="spotlight-visual">
-                        <img src={weddingSample} alt="CineReelz wedding sample" className="spotlight-image" />
-                        <div className="spotlight-image-caption">
-                            Premium wedding storytelling with richer pacing, cleaner color, and a luxury finish.
+                    <div className="finale-content">
+                        <div className="finale-label"><img src={goldLogo} alt="" /> THE GRAND FINALE</div>
+                        <h3 id="finale-title">For the story<br /><em>of a lifetime.</em></h3>
+                        <p>For wedding weeks and milestone celebrations that deserve a little more room to unfold.</p>
+                        <div className="finale-facts">
+                            <div><strong>06</strong><span>events covered</span></div>
+                            <div><strong>24</strong><span>edited reels</span></div>
+                            <div><strong>{grandFinale.price}</strong><span>signature experience</span></div>
+                        </div>
+                        <p className="finale-details">Includes cinematic editing, raw footage, and complimentary candid clicks.</p>
+                        <div className="finale-actions">
+                            <a href={getWhatsappLink(grandFinale.name)} target="_blank" rel="noopener noreferrer">Book Grand Finale <span aria-hidden="true">&#8599;</span></a>
+                            <a href="#samples">Explore our work <span aria-hidden="true">&#8599;</span></a>
                         </div>
                     </div>
                 </article>
 
+                <div className="pricing-custom" id="custom-package">
+                    <div>
+                        <p>MADE AROUND YOU</p>
+                        <h3>Need a different kind of story?</h3>
+                        <span>Discuss reel count, extended coverage, multiple locations, special edits, drone add-ons, or priority delivery.</span>
+                    </div>
+                    <a href={config.whatsapp.customPackageLink} target="_blank" rel="noopener noreferrer">Discuss a custom package <span aria-hidden="true">&#8599;</span></a>
+                </div>
             </div>
         </section>
     );
