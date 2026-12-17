@@ -1,11 +1,21 @@
-/* One continuous backdrop lets the violet light flow between sections. */
+/* One light moves behind the whole page as the content changes. */
 .App {
+    isolation: isolate;
     background-color: #09080b;
-    background-image:
-        radial-gradient(ellipse 65% 28% at 4% 26%, rgba(121, 37, 152, .34), transparent 72%),
-        radial-gradient(ellipse 62% 30% at 96% 68%, rgba(101, 28, 135, .30), transparent 72%);
-    background-size: 100% 1900px, 100% 2200px;
-    background-repeat: repeat-y;
+}
+.page-glow {
+    position: fixed;
+    z-index: -1;
+    /* Extra room prevents the moving gradient's rectangular edges from appearing. */
+    inset: -35vh -50vw;
+    pointer-events: none;
+    background: radial-gradient(ellipse 42% 48% at 50% 50%, rgba(137, 48, 177, .38), rgba(105, 34, 148, .16) 45%, transparent 75%);
+    transform: translate(var(--glow-x, 38vw), var(--glow-y, -12vh));
+    transition: transform 1.4s cubic-bezier(.22, 1, .36, 1);
+    will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+    .page-glow { transition: none; }
 }
 .App .hero,
 .App .impact-stats,
@@ -23,4 +33,10 @@
 .App .footer,
 .App .hyderabad-page {
     background: transparent;
+}
+
+/* Remove the old section-bound light sources so only the page backdrop glows. */
+.App .why-choose-us::before,
+.App .what-we-cover::before {
+    content: none;
 }

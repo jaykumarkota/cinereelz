@@ -35,7 +35,7 @@ const Samples = () => {
                     <a className="work-card" href={sample.link} target="_blank" rel="noopener noreferrer"
                         key={sample.link} aria-label={`Watch ${sample.title} reel on Instagram`}>
                         <img src={sample.image} alt={sample.alt} loading="lazy" width="360" height="640" />
-                        <span className="work-card-number">0{index + 1} / 04</span>
+                        <span className="work-card-number">{String(index + 1).padStart(2, '0')} / {String(samples.length).padStart(2, '0')}</span>
                         <span className="work-card-play" aria-hidden="true">&#9654;</span>
                         <span className="work-card-handle">{config.social.instagramHandle}</span>
                     </a>

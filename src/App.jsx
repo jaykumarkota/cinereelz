@@ -20,6 +20,7 @@ import HyderabadLanding from './components/HyderabadLanding';
 import FAQ from './components/FAQ';
 import FloatingContact from './components/FloatingContact';
 import ImpactStats from './components/ImpactStats';
+import PageGlow from './components/PageGlow';
 import './styles/LayoutBalance.css';
 import './styles/Atmosphere.css';
 
@@ -30,6 +31,7 @@ function App() {
   return (
     <HelmetProvider>
       <div className="App">
+        <PageGlow />
         <SmoothScroll />
         <BookingPopup />
         {isHyderabadLanding ? (

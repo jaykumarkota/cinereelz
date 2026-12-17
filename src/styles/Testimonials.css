@@ -20,6 +20,8 @@
 }
 .testimonials .section-title span { color: #d9a7f6; }
 .testimonials .section-subtitle { max-width: 560px; font-size: 15px; }
+.testimonials-source { display: inline-block; margin-top: 18px; color: #e5c4f5; font-size: 13px; font-weight: 600; }
+.testimonials-source:focus-visible, .testimonial-dot:focus-visible { outline: 2px solid #d9a7f6; outline-offset: 4px; }
 .testimonials .testimonial-card, .testimonials .testimonial-card.visible {
     opacity: 1;
     transform: none;

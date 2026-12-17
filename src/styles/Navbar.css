@@ -26,16 +26,18 @@
 .navbar-brand { display: flex; align-items: center; gap: 10px; font-size: 25px; font-weight: 700; letter-spacing: -1.2px; white-space: nowrap; }
 .navbar-logo { width: 40px; height: 40px; object-fit: contain; }
 .navbar-brand-dot { color: #d399f7; }
-.navbar-links { display: flex; gap: 28px; list-style: none; padding: 0; margin: 0; }
+.navbar-links { display: flex; gap: clamp(14px, 1.6vw, 24px); list-style: none; padding: 0; margin: 0; }
 .navbar-links a { display: flex; align-items: center; min-height: 44px; font-size: 13px; color: #c2bfc8; transition: color .2s; }
 .navbar-links a:hover { color: #fff; }
 .navbar-actions { display: flex; align-items: center; gap: 8px; }
-.navbar-book { display: inline-flex; align-items: center; justify-content: center; gap: 22px; padding: 12px 20px; min-height: 44px; border-radius: 12px; background: #eee8f4; color: #17121d; font-size: 13px; font-weight: 700; transition: background .2s; white-space: nowrap; }
-.navbar-book:hover { background: #dcb1f7; }
-.navbar-book span { font-size: 20px; line-height: 1; }
+.navbar-book { display: inline-flex; align-items: center; justify-content: center; gap: 16px; padding: 6px 7px 6px 20px; min-height: 46px; border: 1px solid #fff9; border-radius: 999px; background: linear-gradient(135deg, #fff8ff 0%, #ebcdf9 48%, #d4a0ed 100%); color: #281632; font-size: 13px; font-weight: 700; letter-spacing: .01em; box-shadow: inset 0 1px 0 #fff, 0 8px 24px #b866e337; transition: transform .25s ease, box-shadow .25s ease; white-space: nowrap; }
+.navbar-book:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 #fff, 0 12px 30px #b866e35c; }
+.navbar-book:active { transform: translateY(0); }
+.navbar-book span { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #ffffff26; border-radius: 50%; background: linear-gradient(145deg, #3f284b, #1c1124); color: #f9edff; font-size: 18px; line-height: 1; transition: transform .25s ease; }
+.navbar-book:hover span { transform: rotate(45deg); }
 .navbar-toggle, .navbar-menu-note { display: none; }
 .navbar a:focus-visible, .navbar button:focus-visible { outline: 2px solid #dcb1f7; outline-offset: 5px; }
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
     .navbar { inset: 12px 0 auto; padding: 0 16px; }
     .navbar-container { min-height: 66px; padding: 10px 14px; gap: 10px; border-radius: 16px; }
     .navbar-brand { font-size: 23px; gap: 8px; }
@@ -55,7 +57,7 @@
     .navbar-container { padding: 8px 10px; }
     .navbar-brand { font-size: 18px; gap: 5px; }
     .navbar-logo { width: 24px; height: 24px; }
-    .navbar-book { padding: 10px 12px; gap: 8px; font-size: 12px; }
+    .navbar-book { padding: 10px 15px; gap: 8px; font-size: 12px; }
     .navbar-book span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

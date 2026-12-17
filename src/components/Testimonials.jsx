@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
+import config from '../config/siteConfig';
 import '../styles/Testimonials.css';
 
 const testimonials = [
@@ -70,7 +71,10 @@ const Testimonials = () => {
         const cardWidth = container.firstElementChild?.offsetWidth || 1;
         const gap = 18;
         const targetScroll = index * (cardWidth + gap);
-        container.scrollTo({ left: targetScroll, behavior: 'smooth' });
+        container.scrollTo({
+            left: targetScroll,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        });
     };
 
     return (
@@ -81,6 +85,11 @@ const Testimonials = () => {
                 <p className="section-subtitle">
                     From celebrations to company events, here is what clients have shared about their experience.
                 </p>
+                {config.reviews.googleUrl && (
+                    <a className="testimonials-source" href={config.reviews.googleUrl} target="_blank" rel="noopener noreferrer">
+                        Read reviews on Google <span aria-hidden="true">&#8599;</span>
+                    </a>
+                )}
             </div>
 
             <div className="testimonials-grid" ref={scrollRef}>
@@ -114,6 +123,7 @@ const Testimonials = () => {
                         className={`testimonial-dot ${index === activeIndex ? 'active' : ''}`}
                         onClick={() => scrollToIndex(index)}
                         aria-label={`Go to review ${index + 1}`}
+                        aria-current={index === activeIndex ? 'true' : undefined}
                     />
                 ))}
             </div>

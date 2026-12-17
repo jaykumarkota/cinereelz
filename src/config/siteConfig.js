@@ -20,6 +20,13 @@ const config = {
         twitter: "https://x.com/cinereelz"
     },
 
+    // Add verified details when the client supplies them; empty fields stay hidden.
+    reviews: {
+        googleUrl: '',
+        ratingSource: '',
+        reviewCount: null
+    },
+
     images: {
         samples: {
             corporate: { title: "Corporate Events", alt: "Corporate event videography in Hyderabad", image: sample1Image, link: "https://www.instagram.com/reel/DVBVJMbDSnQ/?igsh=emR5c3Y5dW9zMjUz" },

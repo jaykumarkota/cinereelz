@@ -5,8 +5,10 @@ import '../styles/Navbar.css';
 
 const links = [
     ['Work', 'samples'],
+    ['What We Cover', 'what-we-cover'],
     ['Packages', 'packages'],
-    ['Why CineReelz', 'why-choose-us'],
+    ['How It Works', 'how-it-works'],
+    ['FAQs', 'faq'],
     ['Contact', 'contact']
 ];
 

@@ -1,4 +1,4 @@
-import ashokImg from '../assets/ashok-img.jpeg';
+import creatorPhoto from '../assets/creator-photo.jpg';
 import '../styles/About.css';
 
 const About = () => (
@@ -12,7 +12,7 @@ const About = () => (
 
             <article className="founder-card">
                 <div className="founder-image">
-                    <img src={ashokImg} alt="Ammireddy Ashok Reddy, founder of CineReelz" loading="lazy" />
+                    <img src={creatorPhoto} alt="Ammireddy Ashok Reddy, founder of CineReelz" loading="lazy" />
                     <div className="founder-image-caption">
                         <span>THE CREATIVE BEHIND CINEREELZ</span>
                         <span>01 / 01</span>

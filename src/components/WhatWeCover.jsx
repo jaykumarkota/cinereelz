@@ -1,6 +1,3 @@
-import personalImage from '../assets/sample2.png';
-import weddingImage from '../assets/sample3.png';
-import eventImage from '../assets/sample1.png';
 import '../styles/WhatWeCover.css';
 
 const stories = [
@@ -10,8 +7,8 @@ const stories = [
         title: 'The little moments. The big feelings.',
         description: 'From birthdays to family celebrations, we capture the details you will want to relive.',
         events: 'Birthdays / Baby showers / Anniversaries / Housewarmings',
-        image: personalImage,
-        alt: 'A family celebration captured by CineReelz'
+        image: 'https://images.pexels.com/photos/27175741/pexels-photo-27175741.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        alt: 'Family celebrating a birthday with cake and confetti'
     },
     {
         number: '02',
@@ -19,8 +16,8 @@ const stories = [
         title: 'Your story, beautifully told.',
         description: 'The rituals, the laughter, the people you love. Every chapter deserves its own frame.',
         events: 'Weddings / Engagements / Receptions / Haldi & Mehendi / Sangeet',
-        image: weddingImage,
-        alt: 'A wedding ceremony captured by CineReelz'
+        image: 'https://images.pexels.com/photos/6685151/pexels-photo-6685151.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        alt: 'Couple exchanging wedding garlands at an Indian wedding'
     },
     {
         number: '03',
@@ -28,8 +25,8 @@ const stories = [
         title: 'Make the moment impossible to miss.',
         description: 'Bring the energy of your launch, event, or campaign to the screen with reels made to share.',
         events: 'Launches / Conferences / Brand events / Campaigns',
-        image: eventImage,
-        alt: 'A public launch event captured by CineReelz'
+        image: 'https://images.pexels.com/photos/29284284/pexels-photo-29284284.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        alt: 'Audience attending a conference'
     }
 ];
 
@@ -50,7 +47,7 @@ const WhatWeCover = () => (
                         <div className="coverage-image">
                             <img src={story.image} alt={story.alt} loading="lazy" width="423" height="700" />
                             <span className="coverage-image-number" aria-hidden="true">{story.number}</span>
-                            <span className="coverage-image-caption">CINEREELZ / IN THE FRAME</span>
+                            <span className="coverage-image-caption">ILLUSTRATIVE IMAGE / PEXELS</span>
                         </div>
                         <div className="coverage-copy">
                             <p className="coverage-category"><span>{story.number}</span>{story.category}</p>

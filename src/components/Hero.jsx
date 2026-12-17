@@ -1,8 +1,17 @@
 import { useState } from 'react';
 import '../styles/Hero.css';
 import config from '../config/siteConfig';
+import corporateImage from '../assets/corporate-hero.jpg';
+import weddingImage from '../assets/wedding-sample.jpeg';
+import politicalImage from '../assets/political-hero.jpg';
+import birthdayImage from '../assets/birthday-hero.jpg';
 
-const slides = Object.values(config.images.samples);
+const slides = [
+    { title: 'Corporate Events', image: corporateImage },
+    { title: 'Weddings', image: weddingImage },
+    { title: 'Political Campaigns', image: politicalImage },
+    { title: 'Birthdays', image: birthdayImage },
+];
 
 const Hero = () => {
     const [paused, setPaused] = useState(false);

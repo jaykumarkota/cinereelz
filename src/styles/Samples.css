@@ -31,6 +31,7 @@
 .work-card-handle { bottom: 18px; right: 18px; color: #ffffffb8; letter-spacing: 0; }
 .work-card-play { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 52px; height: 52px; padding-left: 3px; border: 1px solid #ffffff80; border-radius: 50%; background: #0006; backdrop-filter: blur(8px); color: white; font-size: 13px; opacity: 0; transition: opacity .2s; }
 .work-card:hover .work-card-play, .work-card:focus-visible .work-card-play { opacity: 1; }
+@media (hover: none) { .work-card-play { opacity: .9; } }
 .work-card:focus-visible, .work-controls button:focus-visible, .work-track:focus-visible { outline: 2px solid #d9a7f6; outline-offset: 3px; }
 .work-footer { max-width: 1240px; margin: 12px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .work-footer p, .work-footer a { font-size: 10px; font-weight: 700; letter-spacing: .13em; color: #a99ead; }
