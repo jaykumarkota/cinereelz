@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/reel-shooting-hyderabad",
+      "destination": "/reel-shooting-hyderabad.html"
+    },
+    {
+      "source": "/reel-shooting-hyderabad/",
+      "destination": "/reel-shooting-hyderabad.html"
+    }
+  ]
+}

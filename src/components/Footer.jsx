@@ -12,13 +12,6 @@ const quickLinks = [
 ];
 
 const Footer = () => {
-    const scrollToSection = (sectionId) => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
-
     return (
         <footer className="footer">
             <div className="footer-container">
@@ -47,7 +40,7 @@ const Footer = () => {
                         <ul className="footer-links">
                             {quickLinks.map((link) => (
                                 <li key={link.sectionId}>
-                                    <a onClick={() => scrollToSection(link.sectionId)}>{link.label}</a>
+                                    <a href={`#${link.sectionId}`}>{link.label}</a>
                                 </li>
                             ))}
                         </ul>
@@ -73,7 +66,7 @@ const Footer = () => {
                 </div>
 
                 <div className="footer-bottom">
-                    <p className="footer-seo-tagline">CineReelz - India&apos;s fastest reels shooting service for weddings, events, and brand moments.</p>
+                    <p className="footer-seo-tagline">Made for the moments worth replaying.</p>
                     <p>&copy; 2026 {config.website.name}. All rights reserved.</p>
                     <p className="footer-credit">
                         <span>Crafted with</span>
@@ -81,6 +74,9 @@ const Footer = () => {
                         <span>by Jay</span>
                     </p>
                 </div>
+            </div>
+            <div className="footer-wordmark" aria-hidden="true">
+                <span>CineReelz<span className="footer-wordmark-dot">.</span></span>
             </div>
         </footer>
     );

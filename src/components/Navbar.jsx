@@ -1,56 +1,67 @@
-import React, { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import logo from '../assets/cinereelz-logo.png';
+import config from '../config/siteConfig';
 import '../styles/Navbar.css';
+
+const links = [
+    ['Work', 'samples'],
+    ['What We Cover', 'what-we-cover'],
+    ['Packages', 'packages'],
+    ['How It Works', 'how-it-works'],
+    ['FAQs', 'faq'],
+    ['Contact', 'contact']
+];
 
 const Navbar = () => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const menuButton = useRef(null);
+    const nav = useRef(null);
 
-    const scrollToSection = (sectionId) => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-            const top = element.getBoundingClientRect().top + window.scrollY;
-            window.dispatchEvent(new CustomEvent('cinereelz:scroll-to', {
-                detail: { top, offset: -65 }
-            }));
-        }
-        setMobileMenuOpen(false);
-    };
-
-    const whatsappLink = "https://wa.me/919493903229?text=I%20want%20to%20book%20a%20CineReelz%20reel%20shoot";
+    useEffect(() => {
+        if (!mobileMenuOpen) return;
+        const closeOutside = (event) => {
+            if (!nav.current?.contains(event.target)) setMobileMenuOpen(false);
+        };
+        const closeOnEscape = (event) => {
+            if (event.key === 'Escape') {
+                setMobileMenuOpen(false);
+                menuButton.current?.focus();
+            }
+        };
+        document.addEventListener('pointerdown', closeOutside);
+        document.addEventListener('keydown', closeOnEscape);
+        return () => {
+            document.removeEventListener('pointerdown', closeOutside);
+            document.removeEventListener('keydown', closeOnEscape);
+        };
+    }, [mobileMenuOpen]);
 
     return (
-        <nav className="navbar">
+        <nav className="navbar" aria-label="Main navigation" ref={nav}>
             <div className="navbar-container">
-                <div className="logo-container" onClick={() => scrollToSection('hero')}>
-                    <img
-                        src={logo}
-                        alt="CineReelz"
-                        className="navbar-logo"
-                    />
+                <a href="#hero" className="navbar-brand" onClick={() => setMobileMenuOpen(false)} aria-label="CineReelz home">
+                    <img src={logo} alt="" className="navbar-logo" width="40" height="40" />
+                    <span>CineReelz<span className="navbar-brand-dot">.</span></span>
+                </a>
+                <div className={`navbar-menu ${mobileMenuOpen ? 'is-open' : ''}`} id="primary-navigation">
+                    <ul className="navbar-links">
+                        {links.map(([label, id]) => (
+                            <li key={id}><a href={`#${id}`} onClick={() => setMobileMenuOpen(false)}>{label}</a></li>
+                        ))}
+                    </ul>
+                    <p className="navbar-menu-note">Your next story starts here.</p>
                 </div>
-
-                <ul className={`navbar-links ${mobileMenuOpen ? 'active' : ''}`}>
-                    <li><a onClick={() => scrollToSection('hero')}>Home</a></li>
-                    <li><a onClick={() => scrollToSection('why-choose-us')}>Why Us</a></li>
-                    <li><a onClick={() => scrollToSection('packages')}>Packages</a></li>
-                    <li><a onClick={() => scrollToSection('samples')}>Samples</a></li>
-                    <li><a onClick={() => scrollToSection('contact')}>Contact</a></li>
-                </ul>
-
-                <div className="navbar-cta">
-                    <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
-                        <button className="cta-button">Book Now</button>
+                <div className="navbar-actions">
+                    <a className="navbar-book" href={config.whatsapp.link} target="_blank" rel="noopener noreferrer">
+                        Book now <span aria-hidden="true">&#8599;</span>
                     </a>
+                    <button ref={menuButton} className={`navbar-toggle ${mobileMenuOpen ? 'is-open' : ''}`}
+                        type="button" aria-label={mobileMenuOpen ? 'Close navigation' : 'Open navigation'}
+                        aria-expanded={mobileMenuOpen} aria-controls="primary-navigation"
+                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+                        <span /><span />
+                    </button>
                 </div>
-
-                <button
-                    className={`hamburger ${mobileMenuOpen ? 'active' : ''}`}
-                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                >
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
             </div>
         </nav>
     );

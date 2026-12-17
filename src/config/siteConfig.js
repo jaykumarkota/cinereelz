@@ -20,6 +20,13 @@ const config = {
         twitter: "https://x.com/cinereelz"
     },
 
+    // Add verified details when the client supplies them; empty fields stay hidden.
+    reviews: {
+        googleUrl: '',
+        ratingSource: '',
+        reviewCount: null
+    },
+
     images: {
         samples: {
             corporate: { title: "Corporate Events", alt: "Corporate event videography in Hyderabad", image: sample1Image, link: "https://www.instagram.com/reel/DVBVJMbDSnQ/?igsh=emR5c3Y5dW9zMjUz" },
@@ -30,7 +37,7 @@ const config = {
     },
 
     whatsapp: {
-        number: "9493903229",
+        number: "919493903229",
         link: "https://wa.me/919493903229?text=I%20want%20to%20book%20a%20CineReelz%20reel%20shoot",
         customPackageLink: "https://wa.me/919493903229?text=I%20want%20to%20create%20a%20custom%20package%20with%20CineReelz"
     },
@@ -43,10 +50,15 @@ const config = {
 
     business: {
         tagline: "Your Vision, our Lens, Stories Unload.",
-        fastestServiceTagline: "India's #1 Fastest Reel-Making Service",
+        fastestServiceTagline: "Fast Turnaround. Cinematic Reels.",
         deliveryTime: "20 minutes",
-        description: "CineReelz is India's number one reels shooting service. The best reels website and fastest reels shooting company in Hyderabad — professional pay-and-shoot event reels delivered in 20 minutes.",
-        seoKeywords: "India number one reels shoot, best reels website India, fastest reels shooting, best reels shooting in Hyderabad, Hyderabad reels service, number one reels Hyderabad, CineReelz"
+        description: "CineReelz creates cinematic, social-ready event reels from Hyderabad for celebrations across Telangana, Andhra Pradesh, and major cities in India.",
+        seoKeywords: "reels shooting Hyderabad, event reel videographer Hyderabad, wedding reels Telangana, event videography Andhra Pradesh, cinematic reels India, CineReelz",
+        serviceAreas: {
+            hyderabad: ['Hyderabad', 'Secunderabad', 'Gachibowli', 'Hitech City', 'Jubilee Hills', 'Banjara Hills', 'Kondapur', 'Miyapur', 'Kukatpally', 'LB Nagar'],
+            telangana: ['Warangal', 'Karimnagar', 'Nizamabad', 'Khammam', 'Nalgonda', 'Mahabubnagar', 'Sangareddy', 'Siddipet'],
+            andhraPradesh: ['Vijayawada', 'Visakhapatnam', 'Guntur', 'Tirupati', 'Kakinada', 'Rajahmundry', 'Nellore', 'Kurnool']
+        }
     }
 };
 export default config;

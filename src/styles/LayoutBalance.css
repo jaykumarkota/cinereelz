@@ -1,0 +1,91 @@
+/* Shared homepage rhythm, scoped away from the Hyderabad landing page. */
+.hero .hero-title { font-size: clamp(3.7rem, 6.2vw, 5.6rem); line-height: .98; margin-bottom: 22px; }
+.hero { padding-top: 140px; }
+.hero-layout { min-height: min(550px, calc(100svh - 225px)); }
+.hero-film { width: clamp(170px, 17vw, 240px); }
+.hero-bottom { margin-top: 30px; }
+
+.work-heading h2,
+.packages-title,
+.why-choose-us .section-title,
+.testimonials .section-title,
+.what-we-cover .section-title,
+.service-areas-heading .section-title,
+.about-heading h2,
+.faq-intro h2,
+.thank-you-title,
+.section-title {
+    font-size: clamp(2.25rem, 3.7vw, 3.65rem);
+    line-height: 1.08;
+}
+.work-heading, .why-choose-us .section-heading,
+.testimonials .section-heading, .what-we-cover .section-heading,
+.about-heading { margin-bottom: 34px; }
+.section-heading { margin-bottom: 38px; }
+.section-subtitle { font-size: 15px; line-height: 1.7; }
+
+.work-track { gap: 16px; }
+.work-card { flex-basis: calc((100% - 48px) / 4); }
+.packages-grid { gap: 18px; margin-bottom: 44px; }
+.package-card { padding: 30px 24px 24px; }
+.packages-title { margin-bottom: 14px; }
+.packages-tier-description { margin-bottom: 30px; }
+.spotlight-title { font-size: clamp(2rem, 3.5vw, 3.2rem); line-height: 1.04; }
+.spotlight-description { font-size: 15px; line-height: 1.75; }
+.founder-image { min-height: 420px; }
+.thank-you-container { padding: 36px; }
+.faq-layout { gap: clamp(36px, 6vw, 80px); }
+
+.terms.section { padding-top: 24px; padding-bottom: 24px; }
+.terms-content { padding: 0 26px; border-radius: 18px; box-shadow: none; }
+.terms-summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; cursor: pointer; list-style: none; }
+.terms-summary::-webkit-details-marker { display: none; }
+.terms-summary > span:first-child { display: grid; gap: 4px; }
+.terms-eyebrow { color: #d7a6ff; font-size: 10px; font-weight: 600; letter-spacing: .16em; }
+.terms-summary strong { font-size: 18px; letter-spacing: -.025em; }
+.terms-toggle { position: relative; flex: 0 0 36px; width: 36px; height: 36px; border: 1px solid #ffffff30; border-radius: 50%; }
+.terms-toggle::before, .terms-toggle::after { content: ''; position: absolute; top: 16px; left: 10px; width: 14px; height: 1px; background: #e9d5f1; }
+.terms-toggle::after { transform: rotate(90deg); }
+.terms-content[open] .terms-toggle::after { transform: none; }
+.terms-summary:focus-visible { outline: 2px solid #d9a7f6; outline-offset: 4px; }
+.terms-intro { padding: 0 0 8px; color: #b9b2bd; font-size: 14px; line-height: 1.7; }
+.terms-list { padding-bottom: 12px; }
+.terms-list li { padding-top: 14px; padding-bottom: 14px; }
+
+@media (max-width: 960px) {
+    .hero { padding-top: 120px; }
+    .hero-layout { min-height: 0; gap: 28px; }
+    .hero .hero-title { font-size: clamp(3.3rem, 8.5vw, 4.7rem); }
+    .hero-film { width: 155px; }
+    .work-card { flex-basis: calc((100% - 32px) / 2.6); }
+}
+@media (max-width: 768px) {
+    .work-heading h2,
+    .packages-title,
+    .why-choose-us .section-title,
+    .testimonials .section-title,
+    .what-we-cover .section-title,
+    .service-areas-heading .section-title,
+    .about-heading h2,
+    .faq-intro h2,
+    .thank-you-title,
+    .section-title { font-size: clamp(2.05rem, 8vw, 2.85rem); line-height: 1.1; }
+    .work-heading, .why-choose-us .section-heading,
+    .testimonials .section-heading, .what-we-cover .section-heading,
+    .about-heading { margin-bottom: 26px; }
+    .packages-grid { gap: 24px; }
+    .package-card { padding: 26px 20px 20px; }
+    .founder-image { min-height: 0; }
+    .thank-you-container { padding: 28px 20px; }
+    .terms-content { padding: 0 18px; }
+}
+@media (max-width: 480px) {
+    .hero { padding-top: 108px; }
+    .hero .hero-title { font-size: clamp(2.9rem, 12vw, 3.6rem); }
+    .hero-description { font-size: 14px; }
+    .hero-film { width: 135px; }
+    .work-heading { align-items: center; }
+    .work-card { flex-basis: 60%; }
+    .work-track { gap: 12px; }
+    .terms-summary strong { font-size: 16px; }
+}

@@ -1,0 +1,25 @@
+.faq { background: radial-gradient(ellipse at 15% 25%, #8e55981a, transparent 42%), #0d0c0f; }
+.faq-layout { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr); gap: clamp(40px, 8vw, 110px); }
+.faq-intro h2 { font-family: 'General Sans', sans-serif; font-size: clamp(2.6rem, 4.5vw, 4.3rem); line-height: 1.06; letter-spacing: -.055em; }
+.faq-intro h2 span { color: #d9a7f6; }
+.faq-intro > p:not(.section-eyebrow) { max-width: 350px; margin-top: 20px; color: #aaa3ae; font-size: 15px; line-height: 1.8; }
+.faq-intro a { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; margin-top: 20px; color: #e4bdf5; font-size: 14px; font-weight: 700; }
+.faq-list { border-top: 1px solid #ffffff25; }
+.faq-item { border-bottom: 1px solid #ffffff1c; }
+.faq-item summary { list-style: none; display: grid; grid-template-columns: 30px minmax(0,1fr) 32px; gap: 14px; align-items: center; min-height: 76px; padding: 18px 0; cursor: pointer; font-weight: 600; font-size: 16px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:focus-visible, .faq-intro a:focus-visible, .faq-terms-note a:focus-visible { outline: 2px solid #d9a7f6; outline-offset: 4px; }
+.faq-number { color: #b893c8; font-size: 11px; letter-spacing: .1em; }
+.faq-toggle { position: relative; width: 32px; height: 32px; border: 1px solid #ffffff30; border-radius: 50%; }
+.faq-toggle::before, .faq-toggle::after { content: ''; position: absolute; top: 14px; left: 9px; width: 12px; height: 1px; background: #e9d5f1; }
+.faq-toggle::after { transform: rotate(90deg); }
+.faq-item[open] .faq-toggle::after { transform: none; }
+.faq-item > p { margin: -4px 46px 22px 44px; color: #b6afb9; font-size: 14px; line-height: 1.8; }
+.faq-terms-note { margin-top: 22px; color: #aaa3ae; font-size: 13px; }
+.faq-terms-note a { color: #e4bdf5; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .faq-layout { grid-template-columns: 1fr; gap: 34px; } }
+@media (max-width: 600px) {
+    .faq-intro h2 { font-size: clamp(2.4rem, 10vw, 3.5rem); }
+    .faq-item summary { grid-template-columns: 24px minmax(0,1fr) 32px; gap: 9px; font-size: 14px; min-height: 68px; }
+    .faq-item > p { margin-left: 33px; margin-right: 0; font-size: 13px; }
+}

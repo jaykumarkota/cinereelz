@@ -1,84 +1,38 @@
-import React, { useEffect, useRef } from 'react';
+import creatorPhoto from '../assets/creator-photo.jpg';
 import '../styles/About.css';
-import ashokImg from '../assets/ashok-img.jpeg';
 
-const teamMembers = [
-    {
-        name: 'Ammireddy Ashok Reddy',
-        role: 'Founder of CineReelz',
-        image: ashokImg,
-        alt: 'Ammireddy Ashok Reddy - Founder of CineReelz',
-        bio: "Hi, I'm Ashok Reddy, founder of CineReelz. I create cinematic reels that capture emotions, style, and storytelling in every frame. My goal is simple - to make your moments look and feel like a movie.",
-        tags: ['Visionary', 'Cinematic Reel Maker', 'Storyteller']
-    }
-];
-
-const About = () => {
-    const sectionRef = useRef(null);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('about-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            },
-            { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
-        );
-
-        const elements = sectionRef.current?.querySelectorAll('.about-animate');
-        elements?.forEach((el) => observer.observe(el));
-
-        return () => observer.disconnect();
-    }, []);
-
-    return (
-        <section className="about section" id="about" ref={sectionRef}>
-            <div className="section-heading about-animate">
-                <span className="section-eyebrow">The Team</span>
-                <h2 className="section-title">
-                    Meet the <span>Visionary</span>
-                </h2>
-                <p className="section-subtitle">
-                    The creative force behind CineReelz, blending fast delivery with a more cinematic, detail-driven eye.
-                </p>
+const About = () => (
+    <section className="about section" id="about">
+        <div className="about-shell">
+            <div className="about-heading">
+                <p className="section-eyebrow">THE PERSON BEHIND THE LENS</p>
+                <h2>Meet the <span>visionary.</span></h2>
+                <p>Thoughtful storytelling, a cinematic eye, and a love for moments that feel real.</p>
             </div>
 
-            <div className="about-team">
-                {teamMembers.map((member, index) => (
-                    <article
-                        key={member.name}
-                        className={`about-member about-animate ${index % 2 === 1 ? 'about-member-reverse' : ''}`}
-                    >
-                        <div className="about-member-image-wrap">
-                            <div className="about-member-glow"></div>
-                            <img
-                                src={member.image}
-                                alt={member.alt}
-                                className="about-member-image"
-                                loading="lazy"
-                            />
-                        </div>
-
-                        <div className="about-member-info">
-                            <span className="about-member-kicker">Core Creative</span>
-                            <h3 className="about-member-name">{member.name}</h3>
-                            <span className="about-member-role">{member.role}</span>
-                            <p className="about-member-bio">{member.bio}</p>
-                            <div className="about-member-tags">
-                                {member.tags.map((tag) => (
-                                    <span key={tag}>{tag}</span>
-                                ))}
-                            </div>
-                        </div>
-                    </article>
-                ))}
-            </div>
-        </section>
-    );
-};
+            <article className="founder-card">
+                <div className="founder-image">
+                    <img src={creatorPhoto} alt="Ammireddy Ashok Reddy, founder of CineReelz" loading="lazy" />
+                    <div className="founder-image-caption">
+                        <span>THE CREATIVE BEHIND CINEREELZ</span>
+                        <span>01 / 01</span>
+                    </div>
+                </div>
+                <div className="founder-copy">
+                    <p className="founder-label"><span /> FOUNDER &amp; CREATIVE</p>
+                    <h3>Ammireddy<br />Ashok Reddy<span>.</span></h3>
+                    <p className="founder-role">Founder of CineReelz</p>
+                    <div className="founder-rule" />
+                    <p className="founder-bio">
+                        I started CineReelz with a simple idea: the moments you live deserve to be remembered
+                        beautifully. We bring a cinematic eye to every celebration, capturing the energy,
+                        emotion, and details that make your story yours.
+                    </p>
+                    <a className="founder-link" href="#samples">See our work <span aria-hidden="true">&#8599;</span></a>
+                </div>
+            </article>
+        </div>
+    </section>
+);
 
 export default About;

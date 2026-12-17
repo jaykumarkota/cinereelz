@@ -1,0 +1,506 @@
+.hyderabad-page {
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 6%, rgba(204, 0, 255, 0.17), transparent 22%),
+        #070709;
+    color: #ffffff;
+}
+
+.location-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: min(1240px, 90%);
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.location-brand img,
+.location-footer img {
+    display: block;
+    width: auto;
+    height: 38px;
+}
+
+.location-navbar nav {
+    display: flex;
+    gap: 26px;
+}
+
+.location-navbar nav a,
+.location-footer a {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.location-navbar nav a:hover,
+.location-footer a:hover {
+    color: #f0b7ff;
+}
+
+.location-nav-cta,
+.location-primary-cta,
+.location-secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 50px;
+    padding: 13px 21px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+}
+
+.location-nav-cta,
+.location-primary-cta {
+    background: linear-gradient(135deg, #eea1ff, #b761ff);
+    box-shadow: 0 16px 30px rgba(204, 0, 255, 0.2);
+    color: #17051e;
+}
+
+.location-nav-cta:hover,
+.location-primary-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 38px rgba(204, 0, 255, 0.3);
+}
+
+.location-secondary-cta {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+}
+
+.location-secondary-cta:hover {
+    transform: translateY(-2px);
+    border-color: rgba(232, 154, 255, 0.5);
+}
+
+.location-hero,
+.location-content-block,
+.location-services,
+.location-process,
+.location-faq,
+.location-final-cta {
+    width: min(1240px, 90%);
+    margin: 0 auto;
+}
+
+.location-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 0.86fr);
+    align-items: center;
+    gap: clamp(44px, 8vw, 110px);
+    min-height: calc(100svh - 78px);
+    padding: 58px 0 84px;
+}
+
+.location-eyebrow {
+    margin-bottom: 16px;
+    color: #e9a7ff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.location-hero .location-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 13px;
+    border: 1px solid rgba(232, 154, 255, 0.25);
+    border-radius: 999px;
+    background: rgba(204, 0, 255, 0.1);
+}
+
+.location-hero h1,
+.location-section-heading h2,
+.location-process h2,
+.location-final-cta h2 {
+    margin-bottom: 20px;
+    font-size: clamp(2.8rem, 6vw, 5.8rem);
+    line-height: 0.92;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+}
+
+.location-hero h1 span,
+.location-section-heading h2 span,
+.location-process h2 span {
+    background: linear-gradient(135deg, #f2b5ff, #7cddff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.location-hero-copy > p:not(.location-eyebrow):not(.location-hero-note) {
+    max-width: 650px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 18px;
+    line-height: 1.75;
+}
+
+.location-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.location-hero-note {
+    margin-top: 16px;
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 13px;
+}
+
+.location-hero-visual {
+    position: relative;
+    min-height: 540px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 32px;
+    box-shadow: 0 32px 70px rgba(0, 0, 0, 0.34);
+}
+
+.location-hero-visual::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: linear-gradient(180deg, transparent 44%, rgba(5, 5, 8, 0.72));
+    pointer-events: none;
+}
+
+.location-hero-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 540px;
+    object-fit: cover;
+    filter: saturate(0.86) contrast(1.06);
+}
+
+.location-visual-label {
+    position: absolute;
+    z-index: 1;
+    right: 18px;
+    bottom: 18px;
+    left: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    background: rgba(9, 9, 14, 0.56);
+    backdrop-filter: blur(14px);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.location-visual-label i {
+    color: #efadff;
+}
+
+.location-content-block,
+.location-services,
+.location-faq {
+    padding: 104px 0;
+}
+
+.location-content-block {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.location-section-heading {
+    max-width: 750px;
+    margin-bottom: 34px;
+}
+
+.location-section-heading h2,
+.location-process h2,
+.location-final-cta h2 {
+    font-size: clamp(2.2rem, 4.5vw, 4.2rem);
+}
+
+.location-section-heading > p:last-child {
+    color: rgba(255, 255, 255, 0.67);
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.location-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.location-chip-list span {
+    padding: 10px 14px;
+    border: 1px solid rgba(232, 154, 255, 0.2);
+    border-radius: 999px;
+    background: rgba(204, 0, 255, 0.075);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+}
+
+.location-services {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.location-service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.location-service-grid article {
+    padding: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.015));
+}
+
+.location-service-grid i {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    background: rgba(204, 0, 255, 0.13);
+    color: #efadff;
+    font-size: 18px;
+}
+
+.location-service-grid h3,
+.location-faq h3 {
+    margin-bottom: 10px;
+    font-size: 21px;
+    letter-spacing: -0.03em;
+}
+
+.location-service-grid p,
+.location-faq p {
+    color: rgba(255, 255, 255, 0.64);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.location-process {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(36px, 8vw, 120px);
+    padding: 70px 5%;
+    border: 1px solid rgba(232, 154, 255, 0.18);
+    border-radius: 30px;
+    background: radial-gradient(circle at top left, rgba(204, 0, 255, 0.14), transparent 45%), rgba(20, 14, 27, 0.68);
+}
+
+.location-process ol {
+    display: grid;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.location-process li {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.location-process li span {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid rgba(232, 154, 255, 0.26);
+    border-radius: 50%;
+    color: #efadff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.location-process li p {
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.location-faq {
+    padding-bottom: 68px;
+}
+
+.location-faq-list {
+    display: grid;
+    gap: 12px;
+}
+
+.location-faq-list article {
+    padding: 22px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.location-faq-list h3 {
+    font-size: 18px;
+}
+
+.location-final-cta {
+    margin-bottom: 88px;
+    padding: 74px 24px;
+    border-radius: 32px;
+    background:
+        radial-gradient(circle at top center, rgba(204, 0, 255, 0.26), transparent 44%),
+        linear-gradient(135deg, rgba(32, 18, 40, 0.98), rgba(9, 9, 14, 0.98));
+    text-align: center;
+}
+
+.location-final-cta h2 {
+    margin-bottom: 12px;
+}
+
+.location-final-cta > p:not(.location-eyebrow) {
+    max-width: 560px;
+    margin: 0 auto 25px;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 16px;
+}
+
+.location-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: min(1240px, 90%);
+    margin: 0 auto;
+    padding: 28px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.location-footer img {
+    height: 30px;
+}
+
+.location-footer p {
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .location-hero,
+    .location-process {
+        grid-template-columns: 1fr;
+    }
+
+    .location-hero {
+        gap: 42px;
+        min-height: auto;
+        padding: 66px 0 78px;
+    }
+
+    .location-hero-visual,
+    .location-hero-visual img {
+        min-height: 420px;
+    }
+
+    .location-service-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .location-navbar {
+        width: 92%;
+        padding: 15px 0;
+    }
+
+    .location-brand img {
+        height: 31px;
+    }
+
+    .location-navbar nav {
+        display: none;
+    }
+
+    .location-nav-cta {
+        min-height: 42px;
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+
+    .location-hero,
+    .location-content-block,
+    .location-services,
+    .location-process,
+    .location-faq,
+    .location-final-cta,
+    .location-footer {
+        width: 92%;
+    }
+
+    .location-hero {
+        padding: 54px 0 64px;
+    }
+
+    .location-hero h1 {
+        font-size: clamp(2.8rem, 14vw, 4.3rem);
+    }
+
+    .location-hero-copy > p:not(.location-eyebrow):not(.location-hero-note) {
+        font-size: 16px;
+    }
+
+    .location-hero-actions {
+        display: grid;
+    }
+
+    .location-hero-actions a {
+        width: 100%;
+    }
+
+    .location-hero-visual,
+    .location-hero-visual img {
+        min-height: 350px;
+        border-radius: 24px;
+    }
+
+    .location-content-block,
+    .location-services,
+    .location-faq {
+        padding: 74px 0;
+    }
+
+    .location-process {
+        gap: 26px;
+        padding: 40px 22px;
+        border-radius: 24px;
+    }
+
+    .location-process li p {
+        font-size: 15px;
+    }
+
+    .location-final-cta {
+        margin-bottom: 58px;
+        padding: 58px 18px;
+        border-radius: 26px;
+    }
+
+    .location-footer {
+        flex-direction: column;
+        padding-top: 24px;
+        text-align: center;
+    }
+}
