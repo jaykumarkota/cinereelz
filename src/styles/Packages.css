@@ -582,8 +582,16 @@
         min-width: 0;
     }
 
-    .spotlight-image {
+    .spotlight-visual {
         min-height: 300px;
+        aspect-ratio: 4 / 3;
+    }
+
+    .spotlight-image {
+        position: absolute;
+        inset: 0;
+        min-height: 0;
+        object-position: center 30%;
     }
 
 }

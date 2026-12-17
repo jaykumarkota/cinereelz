@@ -6,7 +6,7 @@ import weddingSample from '../assets/wedding-sample.jpeg';
 const packageCatalog = [
     {
         name: 'Single Reel',
-        price: 'Rs. 1,499',
+        price: 'Rs. 1,999',
         unit: '/reel',
         kicker: 'A quick cinematic moment',
         description: 'One polished reel for the moments you want captured, edited, and ready to share fast.',
@@ -23,7 +23,7 @@ const packageCatalog = [
     },
     {
         name: 'Standard',
-        price: 'Rs. 5,499',
+        price: 'Rs. 5,999',
         unit: '/event',
         kicker: 'Fast and polished',
         description: 'A clean event-day package designed for quick reels, key moments, and fast delivery.',
@@ -40,7 +40,7 @@ const packageCatalog = [
     },
     {
         name: 'Spotlight',
-        price: 'Rs. 21,999',
+        price: 'Rs. 22,499',
         unit: '/multi-event story',
         kicker: 'Most requested tier',
         description: 'The sweet spot for clients who want depth, style, and coverage across multiple moments.',
@@ -57,7 +57,7 @@ const packageCatalog = [
     },
     {
         name: 'Premier',
-        price: 'Rs. 27,459',
+        price: 'Rs. 27,959',
         unit: '/celebration',
         kicker: 'Expanded coverage',
         description: 'Built for larger celebrations that need continuity, elevated edits, and more content.',
@@ -74,7 +74,7 @@ const packageCatalog = [
     },
     {
         name: 'Grand Finale',
-        price: 'Rs. 43,999',
+        price: 'Rs. 44,499',
         unit: '/signature experience',
         kicker: 'Luxury production tier',
         description: 'Our most premium package for clients who want the full story captured with scale.',
